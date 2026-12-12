@@ -21,9 +21,14 @@ jobs:
         with:
           gradle-version: '8.5'
 
-      - run: gradle assembleDebug
+      - name: Extract project
+        run: unzip -o kosmos-android-project.zip
+
+      - name: Build APK
+        working-directory: kosmos-android
+        run: gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: kosmos-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: kosmos-android/app/build/outputs/apk/debug/app-debug.apk
